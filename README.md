@@ -1,5 +1,7 @@
 # Brand facts MCP server
 
+A small MCP server that gives AI writing tools a brand's approved facts and voice rules, and checks every draft before a human editor sees it.
+
 https://github.com/user-attachments/assets/e8f8ed9d-3cde-4646-aab6-d2ad0c80662f
 
 MCP (Model Context Protocol) is the open standard that lets AI tools such as Claude Desktop connect to outside data and tools. An MCP server is a small program that adds abilities to those tools. This one adds five:
