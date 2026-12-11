@@ -1,0 +1,43 @@
+{
+  "brand": "Tidewell Notes",
+  "note": "Tidewell Notes is a made-up note-taking app. Every fact below is fictional sample data.",
+  "facts": [
+    {"id": "TW-01", "topic": "company", "text": "Tidewell Notes launched in 2021.", "source": "About page"},
+    {"id": "TW-02", "topic": "company", "text": "Tidewell is based in Oakland, California.", "source": "About page"},
+    {"id": "TW-03", "topic": "platforms", "text": "Tidewell Notes runs on Windows, macOS, iOS and the web.", "source": "Download page"},
+    {"id": "TW-04", "topic": "features", "text": "Notes sync across devices and stay available offline.", "source": "Features page"},
+    {"id": "TW-05", "topic": "features", "text": "Shared notebooks let up to 25 people edit the same notes.", "source": "Features page"},
+    {"id": "TW-06", "topic": "features", "text": "Search finds words inside photos and scanned PDFs.", "source": "Features page"},
+    {"id": "TW-07", "topic": "security", "text": "Notes are encrypted in transit and at rest.", "source": "Security page"},
+    {"id": "TW-08", "topic": "pricing", "text": "The Free plan includes up to 3 notebooks.", "source": "Pricing page"},
+    {"id": "TW-09", "topic": "pricing", "text": "Tidewell Pro costs $8 per month, billed annually, and removes the notebook limit.", "source": "Pricing page"},
+    {"id": "TW-10", "topic": "customers", "text": "More than 400,000 people use Tidewell Notes each month.", "source": "Q3 2026 metrics, approved by Marketing"},
+    {"id": "TW-11", "topic": "customers", "text": "Teams at 1,200 schools use Tidewell Notes for class notes.", "source": "Q3 2026 metrics, approved by Marketing"},
+    {"id": "TW-12", "topic": "launch", "text": "Voice notes with automatic transcripts launched in October 2026.", "source": "October 2026 release notes"}
+  ],
+  "voice": {
+    "summary": "Plain, warm and specific. Write to one reader as 'you'. Show what the app does with a concrete example before saying why it matters.",
+    "rules": [
+      "Use the full name 'Tidewell Notes' on first mention, then 'Tidewell'.",
+      "Keep sentences under 25 words.",
+      "Use numbers only when an approved fact includes them.",
+      "No exclamation points.",
+      "Mention pricing only with 'billed annually'."
+    ],
+    "banned_words": ["seamless", "seamlessly", "revolutionary", "game-changing", "best-in-class", "world-class", "cutting-edge", "unleash", "supercharge"],
+    "banned_claims": [
+      {"pattern": "\\b(most secure|unhackable|100% secure|bank-level)\\b", "why": "Security superlatives need Legal review. Use fact TW-07."},
+      {"pattern": "\\b(#1|number one|the best|leading)\\b", "why": "Ranking claims need a cited third-party source."},
+      {"pattern": "\\b(guarantee|guaranteed)\\b", "why": "Guarantees need Legal review."},
+      {"pattern": "\\b(Evernote|Notion|OneNote|Apple Notes|Google Keep)\\b", "why": "Don't name competitors in marketing copy."}
+    ],
+    "unsupported": [
+      {"term": "Android", "why": "Tidewell Notes isn't available on Android. See TW-03."},
+      {"term": "Linux", "why": "Tidewell Notes isn't available on Linux. See TW-03."},
+      {"term": "end-to-end encrypt", "why": "Tidewell doesn't claim end-to-end encryption. Use TW-07."},
+      {"term": "unlimited notebooks", "why": "Only Pro removes the limit. Say so with TW-09."}
+    ],
+    "name_pattern": "\\bt\\s*ide\\s*-?\\s*well\\b",
+    "name_correct": "Tidewell"
+  }
+}
