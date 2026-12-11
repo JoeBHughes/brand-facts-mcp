@@ -1,0 +1,1 @@
+Drafts saved by the save_for_review tool land in this folder, each marked "Status: WAITING FOR HUMAN APPROVAL." A human editor approves, edits or rejects each one. Nothing in this folder gets published automatically.
