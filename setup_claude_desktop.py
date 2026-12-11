@@ -15,7 +15,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 if sys.platform == "win32":
-    config = Path(os.environ["APPDATA"]) / "Claude" / "claude_desktop_config.json"
+        # Newer Windows installs keep settings under LOCALAPPDATA\Claude-Data\<id>.
+    found = sorted((Path(os.environ["LOCALAPPDATA"]) / "Claude-Data").glob("*/claude_desktop_config.json"))
+    config = found[0] if found else Path(os.environ["APPDATA"]) / "Claude" / "claude_desktop_config.json"
 elif sys.platform == "darwin":
     config = Path.home() / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"
 else:
