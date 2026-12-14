@@ -13,6 +13,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STOP = set("a an and are as at be by can for from has have in into is it its let of on or that the their this to up use uses using with you your more than each".split())
 NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?%?")
+MONTHS = ("january|february|march|april|may|june|july|august|september|october|november|december"
+          "|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec")
+# A day of the month after a month name, such as "January 1" or "Dec. 25", is a date, not a claim.
+DATE_DAY = re.compile(rf"\b(?:{MONTHS})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!,\d)", re.I)
+# Sentences end at . ? or ! (with any closing quote), and at every line break, so a subject
+# line, a heading or a bullet counts as its own sentence.
+# A number that starts a line and ends in "." or ")" is a list marker, such as "1." or "2)".
+LIST_MARKER = re.compile(r"^\s*(\d{1,2})[.)]\s", re.M)
+SENTENCE_BREAK = re.compile(r"(?<=[.?!])[\"'\u201d\u2019)]*\s+|\n+")
 
 
 def load_brand(path=HERE / "brand.json"):
@@ -73,15 +82,22 @@ def check_draft(brand, text):
             issues.append({"type": "banned claim", "text": m.group(0), "fix": rule["why"]})
 
     for item in voice["unsupported"]:
-        if item["term"].lower() in text.lower():
-            issues.append({"type": "unsupported claim", "text": item["term"], "fix": item["why"]})
+        pattern = item.get("pattern") or rf"\b{re.escape(item['term'])}"
+        m = re.search(pattern, text, re.I)
+        if m:
+            issues.append({"type": "unsupported claim", "text": m.group(0), "fix": item["why"]})
 
     for m in re.finditer(voice["name_pattern"], text, re.I):
         if m.group(0) != voice["name_correct"]:
             issues.append({"type": "product name", "text": m.group(0), "fix": f"Spell it '{voice['name_correct']}'."})
 
     approved_numbers = set().union(*(_numbers(f["text"]) for f in brand["facts"]))
-    for raw in NUMBER.findall(text):
+    date_spans = [m.span(1) for m in DATE_DAY.finditer(text)]
+    date_spans += [m.span(1) for m in LIST_MARKER.finditer(text)]
+    for m in NUMBER.finditer(text):
+        if any(start <= m.start() < end for start, end in date_spans):
+            continue
+        raw = m.group(0).rstrip(",")
         n = raw.replace(",", "").rstrip("%").lstrip("$")
         if n not in approved_numbers:
             issues.append({"type": "unapproved number", "text": raw, "fix": "No approved fact includes this number. Cite a fact or cut it."})
@@ -90,8 +106,8 @@ def check_draft(brand, text):
         issues.append({"type": "voice", "text": "!", "fix": "No exclamation points."})
     if re.search(r"\$\d", text) and "billed annually" not in text.lower():
         issues.append({"type": "pricing", "text": "price without billing terms", "fix": "Add 'billed annually' next to the price."})
-    for s in re.split(r"(?<=[.?])\s+", text):
-        if len(s.split()) > 25:
+    for s in SENTENCE_BREAK.split(text):
+        if len(s.split()) > 24:
             issues.append({"type": "long sentence", "text": s[:60] + "...", "fix": "Keep sentences under 25 words."})
 
     return {"passed": not issues, "issue_count": len(issues), "issues": issues}

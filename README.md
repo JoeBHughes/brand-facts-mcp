@@ -2,8 +2,6 @@
 
 A small MCP server that gives AI writing tools a brand's approved facts and voice rules, and checks every draft before a human editor sees it.
 
-https://github.com/user-attachments/assets/e8f8ed9d-3cde-4646-aab6-d2ad0c80662f
-
 MCP (Model Context Protocol) is the open standard that lets AI tools such as Claude Desktop connect to outside data and tools. An MCP server is a small program that adds abilities to those tools. This one adds five:
 
 | Tool | What it does |
@@ -39,6 +37,8 @@ The checks flag 8 issues:
 - A number no approved fact includes: 2 million
 - An exclamation point
 - A price without "billed annually"
+
+The checks also flag claims no approved fact covers, such as "instantly" or "hands-free." They skip dates like January 1 and list numbers like "1.", and they treat each line of a draft as its own sentence, so a subject line or a bullet isn't merged with the text after it.
 
 The checks match words, numbers and patterns. They don't understand meaning, so `check_claim` marks weak matches "needs review" for a person to decide.
 
@@ -91,7 +91,7 @@ To see the checks catch something, ask for a claim the facts don't support:
 | `brand.json` | The made-up brand's facts and voice rules |
 | `try_tools.py` | Runs the checks on a sample draft |
 | `setup_claude_desktop.py` | Adds the server to Claude Desktop |
-| `tests/` | Eight tests for the checks |
+| `tests/` | Twelve tests for the checks |
 | `review/` | Where drafts wait for a human editor |
 
 ## Limits

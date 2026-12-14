@@ -35,7 +35,11 @@
       {"term": "Android", "why": "Tidewell Notes isn't available on Android. See TW-03."},
       {"term": "Linux", "why": "Tidewell Notes isn't available on Linux. See TW-03."},
       {"term": "end-to-end encrypt", "why": "Tidewell doesn't claim end-to-end encryption. Use TW-07."},
-      {"term": "unlimited notebooks", "why": "Only Pro removes the limit. Say so with TW-09."}
+      {"term": "unlimited notebooks", "why": "Only Pro removes the limit. Say so with TW-09."},
+      {"term": "instantly", "pattern": "\\binstant(ly)?\\b", "why": "No approved fact covers sync speed. Use TW-04."},
+      {"term": "real time", "pattern": "\\breal[- ]time\\b", "why": "No approved fact covers sync speed. Use TW-04."},
+      {"term": "hands-free", "pattern": "\\bhands[- ]free\\b", "why": "No approved fact says voice notes are hands-free. Use TW-12."},
+      {"term": "import", "pattern": "\\bimport(s|ed|ing)?\\b", "why": "No approved fact covers importing notes from other apps."}
     ],
     "name_pattern": "\\bt\\s*ide\\s*-?\\s*well\\b",
     "name_correct": "Tidewell"
