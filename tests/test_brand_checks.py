@@ -48,3 +48,29 @@ def test_save_for_review(tmp_path):
     out = bc.save_for_review("Draft text", "LinkedIn post", folder=tmp_path)
     assert out["status"] == "waiting for human approval"
     assert "WAITING FOR HUMAN APPROVAL" in Path(out["saved"]).read_text(encoding="utf-8")
+
+
+def test_dates_are_not_numbers():
+    assert "unapproved number" not in types("Start a fresh Tidewell notebook on January 1, 2026.")
+    assert "unapproved number" not in types("Plan the party for Dec. 23.")
+    assert "unapproved number" in types("Skip the 47-item resolution list.")
+
+
+def test_list_markers_are_not_numbers():
+    assert "unapproved number" not in types("1. Open a new note.\n2. Say your list.\n4) Tap stop.")
+    assert "unapproved number" in types("Save 2 hours a week.")
+
+
+def test_lines_count_as_sentences():
+    text = ("**Subject:** Gather every family recipe in one place\n\n"
+            "Start a shared notebook and invite up to 25 relatives to add their holiday dishes.")
+    assert "long sentence" not in types(text)
+    text = 'Nobody asks, "Wait, who is bringing the cookies?"\n\nStart your shared notebook today.'
+    assert "long sentence" not in types(text)
+
+
+def test_catches_unsupported_speed_and_import_claims():
+    assert "unsupported claim" in types("Everyone sees updates instantly.")
+    assert "unsupported claim" in types("Capture ideas hands-free.")
+    assert "unsupported claim" in types("Import your notebooks in minutes.")
+    assert "unsupported claim" not in types("Your important notes stay available offline.")
